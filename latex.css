@@ -24,7 +24,9 @@ img{display:block;width:100%;height:auto}
 figcaption{margin-top:1em;font-size:.88em;line-height:1.42;text-align:center;text-wrap:balance}
 @media(prefers-color-scheme:dark){img{filter:invert(.9)}}
 
-/* References */
+/* A closing note, and references */
+footer{margin-top:2.5em;font-size:.88em;line-height:1.42}
+footer p{text-indent:0}
 h2{font-size:1.1em;font-weight:400;margin:3.5em 0 .8em}
 h2+ol{margin:0;padding-left:2.2em;font-size:.88em;line-height:1.42;overflow-wrap:anywhere}
 h2+ol li{margin-bottom:.6em}
