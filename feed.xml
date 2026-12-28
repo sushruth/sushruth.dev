@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>sushruth.dev</title>
+  <link>https://sushruth.dev</link>
+  <description>Sushruth Sastry's blog</description>
+  <item>
+    <title>Hello World</title>
+    <link>https://sushruth.dev/posts/hello-world/</link>
+    <guid>https://sushruth.dev/posts/hello-world/</guid>
+    <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[<p>This is a test. Go back to sleep.</p>]]></description>
+  </item>
+</channel>
+</rss>
