@@ -5,6 +5,13 @@
   <link>https://sushruth.dev</link>
   <description>Sushruth Sastry's blog</description>
   <item>
+    <title>RAGs to Rich Lookups</title>
+    <link>https://sushruth.dev/posts/rags-to-rich-lookups/</link>
+    <guid>https://sushruth.dev/posts/rags-to-rich-lookups/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[<p>On making lookups good enough that the LLM becomes optional.</p>]]></description>
+  </item>
+  <item>
     <title>Hello World</title>
     <link>https://sushruth.dev/posts/hello-world/</link>
     <guid>https://sushruth.dev/posts/hello-world/</guid>
