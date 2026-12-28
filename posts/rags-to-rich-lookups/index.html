@@ -10,12 +10,12 @@
 <meta property="og:title" content="RAGs to Rich Lookups">
 <meta property="og:description" content="On making lookups good enough that the LLM becomes optional.">
 <meta property="og:url" content="https://sushruth.dev/posts/rags-to-rich-lookups/">
-<meta property="og:image" content="https://sushruth.dev/posts/rags-to-rich-lookups/card.png">
+<meta property="og:image" content="https://sushruth.dev/posts/rags-to-rich-lookups/images/card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="sushruth.dev" href="/feed.xml">
 <link rel="webmention" href="https://webmention.io/sushruth.dev/webmention">
 <link rel="pingback" href="https://webmention.io/sushruth.dev/xmlrpc">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/latex.css">
 </head>
 <body>
 <main class="h-entry">
@@ -26,79 +26,66 @@
 </header>
 
 <div class="e-content">
-<div class="text">
 <p>I was asked for a better RAG pipeline.</p>
 <p>It was a take-home assessment. I went through the tutorials, the articles, the trainings. None of them helped. So I sent in some strong opinions and half a fix.</p>
 <p>The odd part is how right those opinions felt. I couldn’t say why. Then the rejection came, and they still felt right.</p>
-</div>
 
 <figure>
-<img src="mobius.webp" width="1600" height="1286" alt="A line engraving of a wide band of paper joined into a ring with a half twist.">
+<img src="images/mobius.webp" width="1600" height="1286" alt="A line engraving of a wide band of paper joined into a ring with a half twist.">
 <figcaption>Figure 1: A Möbius strip. Go around once and you are back where you started, on the other side.<sup><a href="#ref1">1</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>It was a “RAG” problem. Once it had that name, I looked at it differently, and it looked strange. Like reading a cipher without a key.</p>
 <p>I tried to explain it to myself without the words retrieval, augmented or generation. I took my time.</p>
 <p>Nothing came.</p>
-</div>
 
 <figure>
-<img loading="lazy" src="sunflower.webp" width="1600" height="1600" alt="A line engraving of the seeds of a sunflower, packed in spirals that turn both ways.">
+<img loading="lazy" src="images/sunflower.webp" width="1600" height="1600" alt="A line engraving of the seeds of a sunflower, packed in spirals that turn both ways.">
 <figcaption>Figure 2: The seeds of a sunflower. The angle from each one to the next never divides a circle evenly.<sup><a href="#ref2">2</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>Three factorial is three times two times one. Four factorial is four times all of that. It is one of the friendlier things in mathematics.</p>
 <p>Now do pi.</p>
 <p>There is an answer. It is a little over seven. But the page that taught you factorials will not mention it. It lives in another book, under another name.</p>
 <p>That is what reading about RAG felt like. Every example worked, for three and for four. I felt like pi in a whole number sky.</p>
 <p>So I read more. It got even more tangly and confusing, and somehow eerily familiar too.</p>
-</div>
 
 <figure>
-<img loading="lazy" src="paper.webp" width="1600" height="1331" alt="A line drawing of a narrow ribbon turning left and right thousands of times to make a dense, dragon-like shape of repeating curls.">
+<img loading="lazy" src="images/paper.webp" width="1600" height="1331" alt="A line drawing of a narrow ribbon turning left and right thousands of times to make a dense, dragon-like shape of repeating curls.">
 <figcaption>Figure 3: A strip of paper folded in half eleven times, always the same way, then opened to right angles.<sup><a href="#ref3">3</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>There was a naive RAG, an advanced RAG and a modular RAG.<sup><a href="#ref4">4</a></sup> There was a corrective one<sup><a href="#ref5">5</a></sup> and an agentic one,<sup><a href="#ref6">6</a></sup> and one made of graphs.<sup><a href="#ref7">7</a></sup> There was one that picked your RAG for you.<sup><a href="#ref8">8</a></sup> MongoDB counted ten kinds.<sup><a href="#ref9">9</a></sup> Meilisearch counted fourteen.<sup><a href="#ref10">10</a></sup> The Turing Post counted twenty.<sup><a href="#ref11">11</a></sup></p>
 <p>On LinkedIn it was a game changer.<sup><a href="#ref12">12</a>,<a href="#ref13">13</a></sup> Microsoft’s blog said that it had changed the game, and that it had hit a ceiling.<sup><a href="#ref14">14</a></sup> Every so often somebody announced that RAG was dead.<sup><a href="#ref15">15</a></sup> Somebody else announced that it was dead, long live RAG.<sup><a href="#ref16">16</a>,<a href="#ref17">17</a></sup> LangChain mentioned, in a small note, that if you already had a database you did not need to rebuild it.<sup><a href="#ref18">18</a></sup> The job posts kept asking for it by name.<sup><a href="#ref19">19</a>,<a href="#ref20">20</a></sup></p>
 <p>Everybody sounded sure.</p>
 <p>I nodded. That’s what you do with some words and phrases and titles and names.</p>
 <p>Anybody can be a thought leader. A plumber has to fix the sink.</p>
-</div>
 
 <figure>
-<img loading="lazy" src="ant.webp" width="1600" height="1022" alt="A grid of black squares and dots: a large disordered patch with one straight diagonal road leading out of it.">
+<img loading="lazy" src="images/ant.webp" width="1600" height="1022" alt="A grid of black squares and dots: a large disordered patch with one straight diagonal road leading out of it.">
 <figcaption>Figure 4: The trail of an ant that knows only two rules. It wanders for about ten thousand steps, then walks off in a straight line.<sup><a href="#ref21">21</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>I searched for how to improve my RAG. I got more RAG, and a lot about cutting up PDFs.<sup><a href="#ref22">22</a></sup></p>
 <p>So I searched for what was wrong: search results in the wrong language. I got people whose Google was in the wrong language.<sup><a href="#ref23">23</a></sup></p>
 <p>Then I searched for what a search engineer would call it: a multilingual search index. And there it was.<sup><a href="#ref24">24</a></sup> Keep a separate index for each language.<sup><a href="#ref25">25</a></sup> It was Meilisearch who said so, the same Meilisearch that had counted fourteen kinds of RAG.</p>
 <p>I don’t blame them. People search for RAG, so good advice has to dress up as RAG to be found. This article is wearing the costume too, unwillingly. You have to talk about it to talk about it.</p>
-</div>
 
 <figure>
-<img loading="lazy" src="saturn.webp" width="1600" height="825" alt="A line engraving of the planet Saturn, tilted, with its rings around it.">
+<img loading="lazy" src="images/saturn.webp" width="1600" height="825" alt="A line engraving of the planet Saturn, tilted, with its rings around it.">
 <figcaption>Figure 5: Saturn. The rings everybody knows it by weigh almost nothing next to the planet.<sup><a href="#ref26">26</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>I had a search problem, a permissions problem and a language problem. Each of those has its own book: information retrieval, access control, internationalization. The books are old. Searching by meaning, cutting documents into passages, blending several rankings into one: people had written papers on all of it by 2009.<sup><a href="#ref27">27</a>,<a href="#ref28">28</a>,<a href="#ref29">29</a></sup> Handing it all to an LLM brings problems too, but those belong to the LLM and not to the search. That book is still being written.</p>
 <p>The factorial of pi, by the way, comes from the gamma function. It is almost three hundred years old.</p>
 <p>So, long after it mattered to anybody else, I stopped trying to improve the RAG. I had been circling a drain. Now I had three ordinary problems, and more written about each of them than I could ever finish.</p>
 <p>I wasn’t stuck anymore.</p>
-</div>
 
 <figure>
-<img loading="lazy" src="arch.webp" width="1600" height="1400" alt="A line engraving of a round stone arch made of separate wedge-shaped blocks, with a keystone at the top.">
+<img loading="lazy" src="images/arch.webp" width="1600" height="1400" alt="A line engraving of a round stone arch made of separate wedge-shaped blocks, with a keystone at the top.">
 <figcaption>Figure 6: A stone arch. Each stone is cut on its own. Once the last one is in, the wooden frame comes out.<sup><a href="#ref30">30</a></sup></figcaption>
 </figure>
 
-<div class="text">
 <p>There are many ways to look something up. Search the articles. Check which plan the person is on. See which step failed. Ask them.</p>
 <p>I think of them as rich lookups. Each one is a tool with one job, and the work is to make it correct and quick at that job.</p>
 <p>Some of them can run before the LLM asks, and it can always ask for more. None of them needs an LLM at all.</p>
@@ -106,10 +93,8 @@
 <p>Other people have started to think this way too. One of them answers the questions by hand first, without any AI.<sup><a href="#ref31">31</a></sup> One makes a few lookups up front and lets the agent ask for the rest.<sup><a href="#ref32">32</a></sup> One says that whatever a person can do, the agent should be able to do as well.<sup><a href="#ref33">33</a></sup> I hope the hype catches up with them, and mellows down.</p>
 <p>Some systems will go on being called RAG, and some of them work well. That is fine.</p>
 <p>The LLM had been the umbrella, with everything else standing under it: the search, the documents, the permissions. Now it is one piece among the others. I can move it, swap it, or take it out, and the rest still stands.</p>
-</div>
 
-<div class="refs">
-<p>References</p>
+<h2>References</h2>
 <ol>
 <li id="ref1">Wikipedia. <i>Möbius strip.</i> <a href="https://en.wikipedia.org/wiki/M%C3%B6bius_strip">en.wikipedia.org</a></li>
 <li id="ref2">Wikipedia. <i>Golden angle.</i> <a href="https://en.wikipedia.org/wiki/Golden_angle">en.wikipedia.org</a></li>
@@ -145,7 +130,6 @@
 <li id="ref32">Anthropic. <i>Effective context engineering for AI agents.</i> September 2025. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com</a> (<a href="https://web.archive.org/web/20260928220826/https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">copy</a>)</li>
 <li id="ref33">D. Shipper and Claude, Every. <i>Agent-native Architectures.</i> January 2026. <a href="https://every.to/guides/agent-native">every.to</a> (<a href="https://web.archive.org/web/20261203083043/https://every.to/guides/agent-native">copy</a>)</li>
 </ol>
-</div>
 </div>
 </main>
 </body>
