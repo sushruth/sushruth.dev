@@ -6,6 +6,8 @@ Plain HTML files. There is no build step.
 index.html              the list of posts
 latex.css               the look, shared by every page
 feed.xml                RSS
+sitemap.xml             every page, for search engines
+robots.txt              welcomes crawlers, points at the sitemap
 fonts/                  CMU Serif
 images/                 pictures for the index
 posts/<name>/
@@ -17,6 +19,6 @@ posts/<name>/
 
 1. Copy `posts/hello-world/` to `posts/<name>/` and write in its `index.html`.
 2. Put its pictures in `posts/<name>/images/`, as black ink on a transparent background. They are inverted in dark mode.
-3. Add a line to the list in `index.html`, and an item to `feed.xml`.
+3. Add a line to the list in `index.html`, an item to `feed.xml`, and the address to `sitemap.xml`.
 
 To see it locally, run `python3 -m http.server` here and open <http://localhost:8000>.
