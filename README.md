@@ -4,6 +4,7 @@ Plain HTML files. There is no build step.
 
 ```
 index.html              the list of posts
+404.html                shown for addresses that do not exist
 latex.css               the look, shared by every page
 feed.xml                RSS
 sitemap.xml             every page, for search engines
