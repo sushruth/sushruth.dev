@@ -1,0 +1,17 @@
+# Fonts and pictures never change under the same name: keep them for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+/posts/:post/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The stylesheet: a day, then refreshed in the background for a week.
+/latex.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Pages: an hour, then refreshed in the background for a day.
+/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/posts/:post/
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
